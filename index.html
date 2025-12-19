@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Come Back Mens Wear - Billing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-left">
+        <div class="title-image title-image-left">
+          <img
+            src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=400"
+            alt="Branded men's shirts display"
+          />
+        </div>
+      </div>
+      <div class="header-center">
+        <div class="brand-badge">
+          <span class="brand-main">COME BACK</span>
+          <span class="brand-sub">MENS WEAR</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="title-image title-image-right">
+          <img
+            src="https://images.pexels.com/photos/3755706/pexels-photo-3755706.jpeg?auto=compress&cs=tinysrgb&w=400"
+            alt="Men's coat / blazer jersey"
+          />
+        </div>
+        <div class="shop-info">
+          <div>No. 12, Main Road, Your City</div>
+          <div>Phone: 98765 43210</div>
+        </div>
+        <div class="invoice-meta">
+          <label>
+            Invoice #
+            <input type="text" id="invoiceNumber" />
+          </label>
+          <label>
+            Date
+            <input type="date" id="invoiceDate" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="products-panel">
+        <h2>Dress Catalogue</h2>
+        <div class="products-toolbar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search dress / size / type..."
+          />
+        </div>
+        <div id="productList" class="product-list"></div>
+
+        <div class="price-editor">
+          <h3>Update Dress Details</h3>
+          <label>
+            Select Dress
+            <select id="priceProductSelect"></select>
+          </label>
+          <label>
+            Dress Name
+            <input type="text" id="updateDressName" placeholder="e.g., Designer Shirt" />
+          </label>
+          <label>
+            New Price (₹)
+            <input type="number" id="newPriceInput" min="0" />
+          </label>
+          <label class="full">
+            Change Photo (Optional)
+            <input type="file" id="updateDressImage" accept="image/*" />
+            <div id="updateImagePreview" class="image-preview"></div>
+          </label>
+          <button id="updatePriceBtn">Update Dress</button>
+          <p class="hint">
+            Name, price and photos are saved in this browser. You can change any time.
+          </p>
+        </div>
+
+        <div class="add-dress-editor">
+          <h3>Add New Dress</h3>
+          <label>
+            Dress Name
+            <input type="text" id="newDressName" placeholder="e.g., Designer Shirt" />
+          </label>
+          <label>
+            Category
+            <select id="newDressCategory">
+              <option value="Shirt">Shirt</option>
+              <option value="T-Shirt">T-Shirt</option>
+              <option value="Jeans">Jeans</option>
+              <option value="Trouser">Trouser</option>
+              <option value="Blazer">Blazer</option>
+              <option value="Hoodie">Hoodie</option>
+              <option value="Ethnic">Ethnic</option>
+              <option value="Shorts">Shorts</option>
+              <option value="Phant">Phant</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Sizes (comma separated)
+            <input type="text" id="newDressSizes" placeholder="e.g., M, L, XL or 38, 40, 42" />
+          </label>
+          <label>
+            Price (₹)
+            <input type="number" id="newDressPrice" min="0" placeholder="0" />
+          </label>
+          <label class="full">
+            Upload Photo
+            <input type="file" id="newDressImage" accept="image/*" />
+            <div id="imagePreview" class="image-preview"></div>
+          </label>
+          <button id="addNewDressBtn" class="add-new-btn">Add New Dress</button>
+          <p class="hint">
+            Upload a photo and fill all details to add a new dress to catalogue.
+          </p>
+        </div>
+      </section>
+
+      <section class="billing-panel">
+        <h2>Billing</h2>
+
+        <div class="customer-section">
+          <h3>Customer Details</h3>
+          <div class="customer-grid">
+            <label>
+              Name
+              <input type="text" id="customerName" />
+            </label>
+            <label>
+              Phone
+              <input type="text" id="customerPhone" />
+            </label>
+            <label class="full">
+              Address
+              <input type="text" id="customerAddress" />
+            </label>
+          </div>
+        </div>
+
+        <div class="bill-table-wrapper">
+          <table class="bill-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Dress</th>
+                <th>Size</th>
+                <th>Qty</th>
+                <th>Rate (₹)</th>
+                <th>Amount (₹)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="billItemsBody"></tbody>
+          </table>
+          <button id="clearBillBtn" class="link-btn">Clear Bill</button>
+        </div>
+
+        <div class="summary-section">
+          <div class="summary-left">
+            <label>
+              Discount (₹)
+              <input type="number" id="discountInput" min="0" value="0" />
+            </label>
+            <label>
+              Tax %
+              <input type="number" id="taxInput" min="0" value="0" />
+            </label>
+            <label>
+              Notes
+              <textarea id="notesInput" rows="2"></textarea>
+            </label>
+          </div>
+          <div class="summary-right">
+            <div class="summary-row">
+              <span>Sub Total</span>
+              <span id="subTotalDisplay">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax</span>
+              <span id="taxAmountDisplay">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Discount</span>
+              <span id="discountAmountDisplay">₹0.00</span>
+            </div>
+            <div class="summary-row grand">
+              <span>Grand Total</span>
+              <span id="grandTotalDisplay">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="printInvoiceBtn" class="primary">Print Invoice</button>
+          <button id="downloadJsonBtn">Download JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <template id="productCardTemplate">
+      <div class="product-card">
+        <div class="product-image-wrap">
+          <img class="product-image" src="" alt="" />
+        </div>
+        <div class="product-main">
+          <div class="product-name"></div>
+          <div class="product-meta"></div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price"></div>
+          <button class="add-btn">Add</button>
+        </div>
+      </div>
+    </template>
+
+    <template id="billRowTemplate">
+      <tr>
+        <td class="col-index"></td>
+        <td class="col-name"></td>
+        <td class="col-size">
+          <select class="col-size-select"></select>
+        </td>
+        <td>
+          <input type="number" class="col-qty-input" min="1" value="1" />
+        </td>
+        <td>
+          <input type="number" class="col-rate-input" min="0" />
+        </td>
+        <td class="col-amount"></td>
+        <td>
+          <button class="remove-row-btn">✕</button>
+        </td>
+      </tr>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
